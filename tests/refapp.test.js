@@ -36,10 +36,12 @@ function watch(settings) {
   }
   vm.runInNewContext(appSource, {
     require(name) {
-      return name === "Storage" ? {
+      if (name === "refappprofiles") return profilesModule;
+      assert.equal(name, "Storage");
+      return {
         readJSON: () => settings,
         read: file => file === "refapp.settings.js" ? settingsSource : JSON.stringify(settings)
-      } : profilesModule;
+      };
     },
     g: graphics,
     Bangle: {
