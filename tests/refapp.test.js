@@ -21,14 +21,14 @@ function watch(settings) {
   let menu;
   let prompt;
   let loaded;
-  let circles = 0;
+  let icons = 0;
   const handlers = {};
   const graphics = {
     getWidth: () => 176,
     getHeight: () => 176,
     stringWidth: text => String(text).length * 8,
-    clear() { screen = []; circles = 0; return this; },
-    drawCircle() { circles++; return this; },
+    clear() { screen = []; icons = 0; return this; },
+    drawImage() { icons++; return this; },
     drawString(text, x, y) { screen.push({ text, x, y }); return this; }
   };
   for (const name of ["reset", "setBgColor", "setColor", "setFont", "setFontAlign", "drawLine", "drawRect", "fillRect", "flip"]) {
@@ -48,6 +48,7 @@ function watch(settings) {
       on(event, handler) { handlers[event] = handler; },
       buzz() { vibrations++; }
     },
+    atob,
     BTN: 1,
     getTime: () => time,
     E: {
@@ -85,7 +86,7 @@ function watch(settings) {
       return entries;
     },
     positions() { return screen.map(entry => [entry.x, entry.y]); },
-    circles() { return circles; },
+    icons() { return icons; },
     menuTitle() { return menu && menu[""].title; },
     menuLabels() { return Object.keys(menu); },
     selectMenu(label) { menu[label](); },
@@ -185,16 +186,10 @@ test("field hockey penalties expire separately and can be cancelled individually
   const app = watch({ sport: "fieldhockey" });
   app.press();
   app.swipe(1);
-  assert.deepEqual(app.text(), ["Green card", "02:00", "Yellow card", "05:00", "Choose penalty"]);
-  app.tap(88, 157);
-  assert.ok(app.text().includes("Choose penalty"));
-  app.tap(88, 105);
-  assert.ok(app.text().includes("Start penalty"));
-  app.swipe(-1);
-  assert.equal(app.text().length, 1);
-  app.swipe(1);
-  app.tap(88, 105);
-  app.tap(88, 157);
+  assert.deepEqual(app.text(), ["Tap a penalty", "Green card", "02:00", "Yellow card", "05:00"]);
+  app.tap(88, 13);
+  assert.ok(app.text().includes("Tap a penalty"));
+  app.tap(88, 130);
   app.press(2);
   assert.equal(app.text().length, 3);
   app.tap(130, 150, 2);
@@ -265,16 +260,16 @@ test("the clock uses stable digit positions around the display midpoint", () => 
 
 test("the gear and its touch target exist only on each sport's start screen", () => {
   const handball = watch({ sport: "handball" });
-  assert.equal(handball.circles(), 2);
+  assert.equal(handball.icons(), 1);
   handball.swipe(-1);
-  assert.equal(handball.circles(), 0);
+  assert.equal(handball.icons(), 0);
   handball.tap(18, 18);
   assert.equal(handball.menuTitle(), undefined);
   handball.swipe(1);
   handball.swipe(1);
-  assert.equal(handball.circles(), 0);
+  assert.equal(handball.icons(), 0);
   const volleyball = watch({ sport: "volleyball" });
-  assert.equal(volleyball.circles(), 2);
+  assert.equal(volleyball.icons(), 1);
   volleyball.tap(18, 18);
   assert.equal(volleyball.menuTitle(), "Whistle");
 });
