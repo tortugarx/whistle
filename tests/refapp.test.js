@@ -31,7 +31,7 @@ function watch(settings) {
     drawCircle() { circles++; return this; },
     drawString(text, x, y) { screen.push({ text, x, y }); return this; }
   };
-  for (const name of ["reset", "setBgColor", "setColor", "setFont", "setFontAlign", "drawLine", "fillRect", "flip"]) {
+  for (const name of ["reset", "setBgColor", "setColor", "setFont", "setFontAlign", "drawLine", "drawRect", "fillRect", "flip"]) {
     graphics[name] = function () { return this; };
   }
   vm.runInNewContext(appSource, {
@@ -185,13 +185,21 @@ test("field hockey penalties expire separately and can be cancelled individually
   const app = watch({ sport: "fieldhockey" });
   app.press();
   app.swipe(1);
-  assert.deepEqual(app.text(), ["Green card", "02:00", "Yellow card", "05:00"]);
-  app.tap(88, 130);
+  assert.deepEqual(app.text(), ["Green card", "02:00", "Yellow card", "05:00", "Choose penalty"]);
+  app.tap(88, 157);
+  assert.ok(app.text().includes("Choose penalty"));
+  app.tap(88, 105);
+  assert.ok(app.text().includes("Start penalty"));
+  app.swipe(-1);
+  assert.equal(app.text().length, 1);
+  app.swipe(1);
+  app.tap(88, 105);
+  app.tap(88, 157);
   app.press(2);
   assert.equal(app.text().length, 3);
   app.tap(130, 150, 2);
   assert.equal(app.text().length, 2);
-  app.at(121);
+  app.at(122);
   assert.equal(app.vibrationCount(), 1);
   assert.equal(app.text().length, 1);
   app.press(2);
