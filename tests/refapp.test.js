@@ -77,7 +77,7 @@ function watch(settings) {
     tap(x, y, type = 0) { time += 0.2; handlers.touch(0, { x, y, type }); },
     text() {
       const entries = screen.map(entry => entry.text);
-      if (screen.length && screen[0].y === 88 && /^[0-9]$/.test(entries[0])) {
+      if (screen.length && screen[0].y === 91 && /^[0-9]$/.test(entries[0])) {
         const end = screen.findIndex(entry => entry.y !== screen[0].y);
         const digits = entries.splice(0, end < 0 ? entries.length : end);
         entries.unshift(digits.join(""));
@@ -248,8 +248,8 @@ test("the clock uses stable digit positions around the display midpoint", () => 
   const app = watch({ sport: "handball" });
   const initial = app.positions();
   assert.equal(initial.length, 5);
-  assert.equal(initial[2][0], 88);
-  assert.ok(initial.every(position => position[1] === 88));
+  assert.equal(initial[2][0], 91);
+  assert.ok(initial.every(position => position[1] === 91));
   app.press();
   app.at(1);
   assert.deepEqual(app.positions(), initial);
