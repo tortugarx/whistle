@@ -29,6 +29,14 @@
 2. Open **My Apps** and use Whistle’s interface to choose a sport, name the teams and set up penalties.
 3. Launch **Whistle** on the watch. Press the side button to start or pause. Swipe left for the score or right to choose a penalty.
 
+### Install with the Espruino Web IDE
+
+If you prefer a manual install, download `whistle-0.11-install.txt` from the [GitHub release](https://github.com/tortugarx/whistle/releases/tag/v0.11).
+
+1. Connect the watch to the [Espruino Web IDE](https://www.espruino.com/ide/).
+2. Paste the entire installer into the left-hand console and press Enter.
+3. Wait for `WHISTLE 0.11 OK`, then open **Whistle** from the watch launcher.
+
 Whistle includes presets for football, handball, basketball, volleyball, rugby union, field hockey, ice hockey and futsal. The [user guide](apps/refapp/README.md) covers the custom profile, halftime, set changes and penalty controls.
 
 ## Capture a screenshot from your watch
