@@ -13,7 +13,7 @@
 
 | Match clock | Scoreboard | Active penalties |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/match-clock.png" width="176" height="176" alt="Match clock at 10:00 with one penalty at 01:05"> | <img src="docs/screenshots/scoreboard.png" width="176" height="176" alt="Two teams at zero with minus and plus controls"> | <img src="docs/screenshots/active-penalties.png" width="176" height="176" alt="Match clock at 09:51 with four separate penalty countdowns"> |
+| <img src="docs/screenshots/match-clock.png" width="176" height="176" alt="Match clock at 30:00 with the settings gear"> | <img src="docs/screenshots/scoreboard.png" width="176" height="176" alt="Two teams at zero with minus and plus controls"> | <img src="docs/screenshots/active-penalties.png" width="176" height="176" alt="Match clock at 09:51 with four separate penalty countdowns"> |
 | The large digits show the match time. Press the side button to start or pause. | Swipe left from the clock. Tap **+** or **−** to adjust the score. For sports with multiple scoring values, tap the points value at the bottom to change it. | Penalties appear below the clock and count down independently. Hold one to cancel it. |
 
 | Settings | Sport selection |
