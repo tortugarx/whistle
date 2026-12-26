@@ -11,11 +11,17 @@
 
 ## On the watch
 
-| Match clock | Scoreboard | Penalty picker |
+| Match clock | Scoreboard | Active penalties |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/match-clock.png" width="176" height="176" alt="15-minute match clock with an active two-minute penalty"> | <img src="docs/screenshots/scoreboard.png" width="176" height="176" alt="Falcons lead Tigers 3 to 1"> | <img src="docs/screenshots/penalties.png" width="176" height="176" alt="Two-minute green card and five-minute yellow card options"> |
+| <img src="docs/screenshots/match-clock.png" width="176" height="176" alt="Match clock at 10:00 with one penalty at 01:05"> | <img src="docs/screenshots/scoreboard.png" width="176" height="176" alt="Two teams at zero with minus and plus controls"> | <img src="docs/screenshots/active-penalties.png" width="176" height="176" alt="Match clock at 09:51 with four separate penalty countdowns"> |
+| The large digits show the match time. Press the side button to start or pause. | Swipe left from the clock. Tap **+** or **−** to adjust the score. For sports with multiple scoring values, tap the points value at the bottom to change it. | Penalties appear below the clock and count down independently. Hold one to cancel it. |
 
-*Screenshots from the Bangle.js 2 emulator.*
+| Settings | Sport selection |
+| :---: | :---: |
+| <img src="docs/screenshots/settings.png" width="176" height="176" alt="Whistle menu with Sport, End buzz, Reset match and Minutes"> | <img src="docs/screenshots/sport-selection.png" width="176" height="176" alt="Sport menu showing Custom, Football, Handball and Basketball"> |
+| Tap the gear to change the sport, match duration or vibration settings, or to reset the current match. | Open **Sport** to choose a preset or **Custom** for your own rules. The **>** marks the selected sport. |
+
+*Screenshots captured on a Bangle.js 2.*
 
 ## Quick start
 
