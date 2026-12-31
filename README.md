@@ -3,7 +3,7 @@
   <h1>Whistle</h1>
   <p>Referee clock, scorekeeper and penalty timers for Bangle.js 2.</p>
   <p>
-    <a href="https://tortugarx.github.io/BangleApps/?q=Whistle">Try Whistle</a> ·
+    <a href="https://espruino.github.io/BangleApps/?id=refapp">Try Whistle</a> ·
     <a href="apps/refapp/README.md">User guide</a> ·
     <a href="https://github.com/espruino/BangleApps/pull/4482">Store submission</a>
   </p>
@@ -25,7 +25,7 @@
 
 ## Quick start
 
-1. Open the [Whistle test App Loader](https://tortugarx.github.io/BangleApps/?q=Whistle), connect your watch and tap the upload arrow next to **Whistle**.
+1. Open the [Whistle in the development App Loader](https://espruino.github.io/BangleApps/?id=refapp), connect your watch and tap the upload arrow next to **Whistle**.
 2. Open **My Apps** and use Whistle’s interface to choose a sport, name the teams and set up penalties.
 3. Launch **Whistle** on the watch. Press the side button to start or pause. Swipe left for the score or right to choose a penalty.
 
