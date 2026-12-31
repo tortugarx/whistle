@@ -90,7 +90,7 @@ function watch(settings) {
     menuTitle() { return menu && menu[""].title; },
     menuLabels() { return Object.keys(menu); },
     selectMenu(label) { menu[label](); },
-    closeMenu() { menu["< Back"](); },
+    closeMenu() { menu[""].back(); },
     answerPrompt(label) { prompt.resolve(prompt.options.buttons[label]); },
     loadedApp() { return loaded; },
     vibrationCount() { return vibrations; }
@@ -191,15 +191,24 @@ test("field hockey penalties expire separately and can be cancelled individually
   assert.ok(app.text().includes("Tap a penalty"));
   app.tap(88, 130);
   app.press(2);
+  assert.ok(app.text().includes("Tap a penalty"));
+  app.tap(88, 65);
   assert.equal(app.text().length, 3);
   app.tap(130, 150, 2);
   assert.equal(app.text().length, 2);
-  app.at(122);
+  app.at(123);
   assert.equal(app.vibrationCount(), 1);
   assert.equal(app.text().length, 1);
   app.press(2);
+  app.tap(88, 65);
   app.press(4);
   assert.equal(app.text().length, 1);
+});
+
+test("a double press starts the only enabled penalty directly", () => {
+  const app = watch({ sport: "handball" });
+  app.press(2);
+  assert.deepEqual(app.text(), ["30:00", "02:00"]);
 });
 
 test("a pause crossing a second boundary never displays a second that is rolled back", () => {
