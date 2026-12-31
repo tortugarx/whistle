@@ -1,3 +1,7 @@
+/* eslint-env browser, es6 */
+/* global refProfiles, Util */
+/* exported onInit */
+
 document.body.innerHTML = `<main class="container grid-sm">
   <h1>Whistle setup</h1>
   <form id="setup">
